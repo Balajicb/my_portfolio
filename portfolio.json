@@ -1,0 +1,148 @@
+{
+  "site": {
+    "title": "Balaji K — Backend Developer",
+    "metaDescription": "Backend Software Developer — Node.js, TypeScript, Firebase, MySQL, AWS",
+    "brand": "balaji-k",
+    "availability": "available for backend roles"
+  },
+  "navigation": [
+    { "label": "about", "href": "#about" },
+    { "label": "skills", "href": "#skills" },
+    { "label": "experience", "href": "#experience" },
+    { "label": "projects", "href": "#projects" },
+    { "label": "education", "href": "#education" },
+    { "label": "contact", "href": "#contact" }
+  ],
+  "profile": {
+    "name": "Balaji K",
+    "role": "Backend Software Developer",
+    "description": "I design and ship server-side systems — APIs, scheduling engines, and cloud integrations — with 3+ years building production backend infrastructure.",
+    "image": "assets/profile.jpeg",
+    "imageAlt": "Balaji K"
+  },
+  "apiCard": {
+    "endpoint": "GET /balaji-k",
+    "status": "200 OK",
+    "response": {
+      "role": "Backend Developer",
+      "experience": "3+ years",
+      "stack": ["Node.js", "TypeScript", "Firebase", "MySQL", "PostgreSQL", "MongoDB", "AWS", "Docker", "Kubernetes"],
+      "currently": "Ticket9 Event Tech",
+      "education": "MCA — Alagappa University",
+      "certified": "AWS Cloud Practitioner",
+      "status": "open to opportunities"
+    }
+  },
+  "sections": {
+    "about": { "eyebrow": "01 about", "heading": "About" },
+    "skills": { "eyebrow": "02 skills", "heading": "Skills" },
+    "experience": { "eyebrow": "03 experience", "heading": "Experience" },
+    "projects": { "eyebrow": "04 projects", "heading": "Featured Work" },
+    "education": { "eyebrow": "05 education", "heading": "Education & Certifications" },
+    "resume": { "eyebrow": "06 resume", "heading": "Resume" },
+    "contact": { "eyebrow": "07 contact", "heading": "Contact" }
+  },
+  "about": "I'm a backend-focused software developer with over three years of experience building server-side systems for real products. At Ticket9 Event Tech, I work on an activity booking platform — handling scheduling and availability generation, eKYC flows, and payment integrations, primarily with Node.js, TypeScript, Firebase Cloud Functions, and Firestore. Before that, I worked at Ahsan Solutions. I hold an MCA from Alagappa University and an AWS Certified Cloud Practitioner certification. I care about clean, reliable systems — the kind that keep working quietly in the background.",
+  "skills": [
+    { "name": "Node.js", "category": "runtime" },
+    { "name": "Express.js", "category": "framework" },
+    { "name": "JavaScript (ES6+)", "category": "language" },
+    { "name": "TypeScript", "category": "language" },
+    { "name": "MySQL", "category": "schema design, indexing, stored procedures" },
+    { "name": "Firebase", "category": "Cloud Functions, Auth, Storage, Firestore" },
+    { "name": "MongoDB", "category": "NoSQL database" },
+    { "name": "PostgreSQL", "category": "relational database" },
+    { "name": "AWS", "category": "Cloud Practitioner certified" },
+    { "name": "Azure", "category": "cloud platform" },
+    { "name": "Joi", "category": "schema validation (TypeScript)" },
+    { "name": "eKYC APIs", "category": "PAN, GSTIN, Aadhaar" },
+    { "name": "Razorpay", "category": "payment gateway" },
+    { "name": "Postman", "category": "API testing" },
+    { "name": "Git / GitHub / GitLab", "category": "version control" },
+    { "name": "Docker", "category": "containerization" },
+    { "name": "Kubernetes", "category": "container orchestration" },
+    { "name": "JWT", "category": "authentication and authorization" }
+  ],
+  "experience": [
+    {
+      "period": "Jan 2026 – Present",
+      "role": "Backend Developer",
+      "company": "Ticket9 Event Tech Private Limited",
+      "description": [
+        "Designed and developed a Firebase-based activity scheduling and event/booking management platform, including Cloud Functions, Firestore data models, and Firebase Storage utilities.",
+        "Built Joi validation schemas in TypeScript with conditional logic for coupon/discount systems and a dynamic form-builder application.",
+        "Integrated eKYC and business identity verification (PAN, GSTIN, Aadhaar) via MessageCentral API, and implemented Firestore substring/keyword search using n-gram token-array patterns with array-contains queries."
+      ]
+    },
+    {
+      "period": "Jan 2023 – Jun 2025",
+      "role": "Backend Developer",
+      "company": "Ahsan Solutions",
+      "description": [
+        "Developed RESTful APIs and backend logic for multiple client projects spanning health and nutrition tracking, NGO donation management, e-commerce, and corporate websites — including subscription health platform with BMR-based meal plans and an NGO web application (donor and beneficiary management APIs)."
+      ]
+    },
+    {
+      "period": "May 2022 – Oct 2022",
+      "role": "Trainee – Process Associate",
+      "company": "Aggregate Intelligence India Pvt. Ltd.",
+      "description": [
+        "Extracted structured and unstructured data from travel, hospitality, and self-storage market sources, and performed data integrity checks against MySQL records."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Activity & Booking Management Platform",
+      "stack": ["Node.js", "TypeScript", "Firebase Cloud Functions", "Firestore"],
+      "description": "Scalable backend for activity scheduling, KYC verification, and booking workflows at Ticket9 Event Tech.",
+      "highlights": [
+        "Availability generation and schedule synchronization using Firestore data models and Cloud Functions",
+        "eKYC / business identity verification (PAN, GSTIN, Aadhaar) via MessageCentral API",
+        "Firestore substring/keyword search using n-gram token-array patterns with array-contains queries",
+        "Joi validation schemas in TypeScript with conditional logic for coupon/discount systems and a dynamic form-builder"
+      ]
+    },
+    {
+      "title": "Subscription Health & Nutrition Platform",
+      "stack": ["Node.js", "MySQL"],
+      "description": "Backend for a subscription-based health and nutrition tracking platform.",
+      "highlights": [
+        "Optimized MySQL database design for scalable user and subscription data management",
+        "Built BMR-based personalized meal plan logic"
+      ]
+    },
+    {
+      "title": "NGO Web Application",
+      "stack": ["Node.js", "REST APIs"],
+      "description": "Secure backend for donor and beneficiary management.",
+      "highlights": [
+        "Donor registration and donation history tracking",
+        "Beneficiary management APIs"
+      ]
+    }
+  ],
+  "education": [
+    { "period": "2022 – 2024", "degree": "MCA — Master of Computer Applications", "institution": "Alagappa University" },
+    { "period": "2018 – 2021", "degree": "BCA — Bachelor of Computer Applications", "institution": "Bharathidasan University" }
+  ],
+  "certifications": [
+    {
+      "year": "2025",
+      "title": "AWS Certified Cloud Practitioner",
+      "issuer": "Amazon Web Services (AWS)",
+      "image": "assets/aws-certificate.jpg"
+    }
+  ],
+  "resume": {
+    "file": "assets/resume.pdf",
+    "fileName": "balaji-k_resume.pdf",
+    "downloadName": "Balaji_K_Backend_Developer_Resume.pdf",
+    "subtitle": "Get the full breakdown"
+  },
+  "contact": {
+    "linkedin": "https://www.linkedin.com/in/balaji-k-4aa692202/",
+    "email": "balag6055@gmail.com",
+    "mobile": "+91 9344496597"
+  }
+}
