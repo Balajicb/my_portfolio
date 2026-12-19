@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="page-title">Balaji K — Backend Developer</title>
-  <meta name="description" id="meta-description" content="Backend Software Developer — Node.js, TypeScript, Firebase, MySQL, AWS">
+  <title id="page-title"></title>
+  <meta name="description" id="meta-description" content="">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -138,13 +138,18 @@
     .cert-thumb:hover { transform: scale(1.03); }
     @media (max-width: 430px) { .cert-thumb { width: 130px; } }
 
-    /* ---------- ROLE ---------- */
-    .hero-role { margin-top: 24px; }
-    .hero .role { color: var(--accent); display: inline; font-size: clamp(34px, 4vw, 48px); line-height: 1.08; font-weight: 800; }
-    .type-cursor { display: inline-block; color: var(--accent); animation: blink 0.9s step-end infinite; }
-    .type-cursor.done { animation: none; opacity: 0; }
+    /* ---------- ROLE (typing effect) ---------- */
+    .hero-role { margin-top: 24px; display: grid; }
+    .hero-role > * { grid-area: 1 / 1; }
+    .role-ghost { visibility: hidden; }
+    .role-live .role::after {
+      content: ""; display: inline-block; width: .07em; height: .85em;
+      margin-left: .08em; vertical-align: -.06em; background: var(--accent);
+      animation: blink 0.9s step-end infinite;
+    }
+    .role-live .role.done::after { display: none; }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
+    .hero .role { color: var(--accent); display: inline; font-size: clamp(34px, 4vw, 48px); line-height: 1.08; font-weight: 800; }
     .hero p.lede { font-size: 17px; color: var(--ink-soft); margin-top: 18px; max-width: 46ch; }
 
     /* ---------- buttons ---------- */
@@ -162,19 +167,43 @@
 
     /* ---------- API CARD ---------- */
     .api-card {
-      background: #0f1117; border-radius: 12px; padding: 0; overflow: hidden;
-      box-shadow: 0 20px 40px -20px rgba(20, 20, 30, 0.35);
+      position: relative; border-radius: 14px; overflow: hidden;
+      background: linear-gradient(160deg, #141826 0%, #0b0d13 70%);
+      border: 1px solid #262c40;
+      box-shadow: 0 30px 60px -28px rgba(76, 95, 213, 0.55), 0 18px 40px -22px rgba(20, 20, 30, 0.5);
       font-family: var(--mono); font-size: 13px;
     }
+    .api-card::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+      background: linear-gradient(90deg, #4c5fd5, #5ee3a3, #f2b06e);
+    }
     .api-card .bar {
-      display: flex; align-items: center; gap: 8px; padding: 10px 14px;
-      background: #171a22; border-bottom: 1px solid #262a35; color: #8890a0;
+      display: flex; align-items: center; gap: 10px; padding: 13px 16px;
+      background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid #262c40; color: #8890a0;
     }
-    .api-card .bar span.tag { color: #5ee3a3; }
+    .api-card .dots { display: flex; gap: 6px; margin-right: 4px; }
+    .api-card .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .api-card .dots i:nth-child(1) { background: #ff5f57; }
+    .api-card .dots i:nth-child(2) { background: #febc2e; }
+    .api-card .dots i:nth-child(3) { background: #28c840; }
+    .api-card .method { color: #c792ea; font-weight: 700; }
+    .api-card .path { color: #e6e9f2; }
+    .api-card .status {
+      margin-left: auto; color: #5ee3a3; background: rgba(94, 227, 163, 0.12);
+      border: 1px solid rgba(94, 227, 163, 0.3); padding: 2px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    }
     .api-card pre {
-      margin: 0; padding: 20px; color: #c7ccd6;
-      white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; line-height: 1.7;
+      margin: 0; padding: 20px 22px; color: #8f99b3;
+      white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; line-height: 1.75;
     }
+    .api-card .k { color: #82aaff; }
+    .api-card .s { color: #c3e88d; }
+    .api-card .n { color: #f78c6c; }
+    .api-card .b { color: #c792ea; }
+    .api-card .line { display: block; opacity: 0; animation: lineIn .45s ease forwards; animation-delay: calc(var(--i) * 60ms); }
+    @keyframes lineIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .api-card .line { opacity: 1; animation: none; } }
 
     /* ---------- about ---------- */
     .about-text { max-width: 68ch; color: var(--ink-soft); font-size: 16px; }
@@ -295,7 +324,8 @@
           </div>
         </div>
         <div class="hero-role">
-          <span class="role" id="typed-role"></span><span class="type-cursor" id="type-cursor">|</span>
+          <div class="role role-ghost" id="role-ghost" aria-hidden="true"></div>
+          <div class="role-live"><span class="role" id="typed-role"></span></div>
         </div>
         <p class="lede" id="hero-description"></p>
         <div class="hero-actions">
@@ -304,8 +334,11 @@
         </div>
       </div>
       <div class="api-card reveal">
-        <div class="bar"><span class="tag">●</span> <span id="api-endpoint"></span>&nbsp;<span style="color:#5ee3a3"
-            id="api-status"></span></div>
+        <div class="bar">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="method" id="api-method"></span><span class="path" id="api-path"></span>
+          <span class="status" id="api-status"></span>
+        </div>
         <pre id="api-response"></pre>
       </div>
     </div>
@@ -443,15 +476,16 @@
       profileImage.alt = data.profile.imageAlt || data.profile.name;
       profileImage.dataset.lightboxSrc = data.profile.image;
 
-      setText("typed-role", data.profile.role);
-      $("type-cursor").classList.add("done");
+      typeRole(data.profile.role);
       setText("hero-description", data.profile.description);
       $("hero-resume-link").href = data.resume.file;
       $("hero-resume-link").download = data.resume.downloadName;
       $("hero-linkedin").href = data.contact.linkedin;
-      setText("api-endpoint", data.apiCard.endpoint);
+      const [method, ...path] = String(data.apiCard.endpoint).split(" ");
+      setText("api-method", method + " ");
+      setText("api-path", path.join(" "));
       setText("api-status", data.apiCard.status);
-      setText("api-response", JSON.stringify(data.apiCard.response, null, 2));
+      $("api-response").innerHTML = highlightJSON(data.apiCard.response);
 
       /* ----- section headings ----- */
       ["about", "skills", "experience", "projects", "education", "resume", "contact"].forEach(key => {
@@ -563,6 +597,37 @@
       } else {
         cards.forEach(element => element.classList.add("in"));
       }
+    }
+
+    /* Typing effect for the role: types once, then the cursor disappears */
+    function typeRole(text) {
+      const el = $("typed-role");
+      setText("role-ghost", text);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        el.textContent = text; el.classList.add("done"); return;
+      }
+      el.textContent = "";
+      let i = 0;
+      setTimeout(function tick() {
+        i++;
+        el.textContent = text.slice(0, i);
+        if (i < text.length) setTimeout(tick, 70);
+        else setTimeout(() => el.classList.add("done"), 1500);
+      }, 400);
+    }
+
+    /* Colourful JSON for the API card (line-by-line reveal) */
+    function highlightJSON(obj) {
+      const json = JSON.stringify(obj, null, 2);
+      const token = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
+      return json.split("\n").map((line, i) => {
+        const html = line.replace(token, (m, str, colon, bool) => {
+          if (str) return `<span class="${colon ? "k" : "s"}">${escapeHTML(str)}</span>${colon || ""}`;
+          if (bool) return `<span class="b">${m}</span>`;
+          return `<span class="n">${m}</span>`;
+        });
+        return `<span class="line" style="--i:${i}">${html}</span>`;
+      }).join("");
     }
 
     loadPortfolio();
