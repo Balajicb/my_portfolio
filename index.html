@@ -32,7 +32,9 @@
 
     body {
       margin: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(19, 21, 26, 0.09) 1px, transparent 1px);
+      background-size: 26px 26px;
       color: var(--ink);
       font-family: var(--sans);
       line-height: 1.55;
@@ -44,7 +46,7 @@
 
     /* ---------- animations ---------- */
     @media (prefers-reduced-motion: no-preference) {
-      .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+      .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--d, 0ms); }
       .reveal.in { opacity: 1; transform: translateY(0); }
     }
 
@@ -81,7 +83,7 @@
     .eyebrow::before { content: "// "; color: var(--ink-soft); }
     h1, h2, h3 { font-family: var(--sans); margin: 0; letter-spacing: -0.01em; }
     h2 { font-size: 28px; font-weight: 800; margin-bottom: 34px; }
-    .alt-section { background: var(--bg-alt); border-top: 1px solid var(--line); }
+    .alt-section { background: rgba(240, 241, 238, 0.72); border-top: 1px solid var(--line); }
     .alt-section.both { border-bottom: 1px solid var(--line); }
 
     /* ---------- HERO ---------- */
@@ -264,6 +266,95 @@
     /* ---------- footer ---------- */
     footer { padding: 36px 24px; text-align: center; font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); border-top: 1px solid var(--line); }
 
+    /* ---------- BACKGROUND LAYERS ---------- */
+    .bg-glow { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .bg-glow span { position: absolute; border-radius: 50%; filter: blur(80px); animation: drift 18s ease-in-out infinite alternate; }
+    .bg-glow .g1 { width: 420px; height: 420px; top: -120px; left: -100px; background: rgba(76, 95, 213, 0.18); }
+    .bg-glow .g2 { width: 380px; height: 380px; top: 30%; right: -120px; background: rgba(47, 158, 119, 0.15); animation-delay: -6s; }
+    .bg-glow .g3 { width: 400px; height: 400px; bottom: -150px; left: 35%; background: rgba(201, 146, 46, 0.11); animation-delay: -12s; }
+    @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(40px, 30px) scale(1.12); } }
+    #bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    header.hero, section, .marquee, footer { position: relative; z-index: 1; }
+
+    /* ---------- scroll progress ---------- */
+    .statusbar .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: linear-gradient(90deg, var(--accent), var(--mint)); }
+
+    /* ---------- animated ring around profile photo ---------- */
+    .hero-profile { position: relative; }
+    .hero-profile::before {
+      content: ""; position: absolute; inset: -6px; border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--accent), var(--mint), var(--amber), var(--accent));
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      animation: spin 6s linear infinite;
+    }
+    .profile-image { position: relative; z-index: 1; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ---------- skills marquee ---------- */
+    .marquee {
+      overflow: hidden; padding: 14px 0;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.55);
+      -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+      mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+    .marquee-track { display: flex; gap: 36px; width: max-content; animation: marquee 45s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee-track span { font-family: var(--mono); font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
+    .marquee-track span::before { content: "◆"; color: var(--accent); margin-right: 36px; font-size: 9px; vertical-align: 2px; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ---------- data flow (database connection) ---------- */
+    .flow { display: flex; align-items: flex-start; }
+    .flow-node { flex: 0 0 auto; width: 118px; text-align: center; }
+    .flow-icon {
+      position: relative; width: 62px; height: 62px; margin: 0 auto 10px; border-radius: 16px;
+      display: grid; place-items: center; background: #fff; color: var(--accent);
+      border: 1px solid var(--line); box-shadow: 0 10px 24px -14px rgba(76, 95, 213, 0.5);
+      transition: transform .2s ease;
+    }
+    .flow-icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .flow-node:hover .flow-icon { transform: translateY(-4px); }
+    .flow-label { font-weight: 700; font-size: 14px; }
+    .flow-sub { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+    .flow-node.db .flow-icon { color: var(--mint); border-color: rgba(47, 158, 119, 0.45); animation: dbGlow 2.4s ease-in-out infinite; }
+    .flow-node.db .flow-icon::after {
+      content: ""; position: absolute; top: -4px; right: -4px; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--mint); box-shadow: 0 0 0 3px rgba(47, 158, 119, 0.2); animation: blinkDot 1.6s ease-in-out infinite;
+    }
+    @keyframes dbGlow { 0%, 100% { box-shadow: 0 10px 24px -14px rgba(47, 158, 119, 0.4); } 50% { box-shadow: 0 0 0 8px rgba(47, 158, 119, 0.12), 0 10px 24px -10px rgba(47, 158, 119, 0.6); } }
+    @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+    .flow-link {
+      flex: 1 1 0; min-width: 20px; height: 2px; margin-top: 30px; position: relative;
+      background: repeating-linear-gradient(90deg, #c4c8d4 0 6px, transparent 6px 12px);
+    }
+    .flow-link .packet {
+      position: absolute; top: -3px; left: 0; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 10px var(--accent); opacity: 0;
+      animation: packetX 2.2s linear infinite; animation-delay: var(--d, 0s);
+    }
+    .flow-link.to-db .packet { background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+    @keyframes packetX { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
+    @keyframes packetY { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 8px); opacity: 0; } }
+    @media (max-width: 700px) {
+      .flow { flex-direction: column; align-items: center; }
+      .flow-link { flex: none; width: 2px; height: 38px; margin: 6px 0; background: repeating-linear-gradient(180deg, #c4c8d4 0 6px, transparent 6px 12px); }
+      .flow-link .packet { left: -3px; top: 0; animation-name: packetY; }
+    }
+
+    /* ---------- hover effects ---------- */
+    .skill { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .skill:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 24px -16px rgba(76, 95, 213, 0.6); }
+    .project-card { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 20px 40px -24px rgba(76, 95, 213, 0.55); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-glow span, .hero-profile::before, .marquee-track, .flow-link .packet, .flow-node.db .flow-icon, .flow-node.db .flow-icon::after { animation: none; }
+      .flow-link .packet { opacity: 1; }
+      html { scroll-behavior: auto; }
+    }
+
     /* ---------- RESPONSIVE: TABLET ---------- */
     @media (max-width: 820px) {
       section, .statusbar, .hero { padding-left: 20px; padding-right: 20px; }
@@ -299,9 +390,13 @@
 </head>
 
 <body>
+  <div class="bg-glow" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
   <div class="statusbar">
     <div><span class="dot"></span><span class="brand" id="brand-name"></span><span id="availability-text"></span></div>
     <nav id="main-nav"></nav>
+    <div class="progress" id="progress"></div>
   </div>
 
   <header class="hero">
@@ -344,6 +439,8 @@
     </div>
   </header>
 
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee-track"></div></div>
+
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
     <img alt="" class="lightbox-img" id="lightbox-img">
@@ -354,6 +451,14 @@
       <p class="eyebrow" id="about-eyebrow"></p>
       <h2 id="about-heading"></h2>
       <p class="about-text" id="about-description"></p>
+    </div>
+  </section>
+
+  <section id="dataflow">
+    <div class="wrap">
+      <p class="eyebrow" id="dataFlow-eyebrow"></p>
+      <h2 id="dataFlow-heading"></h2>
+      <div class="flow" id="flow"></div>
     </div>
   </section>
 
@@ -488,7 +593,7 @@
       $("api-response").innerHTML = highlightJSON(data.apiCard.response);
 
       /* ----- section headings ----- */
-      ["about", "skills", "experience", "projects", "education", "resume", "contact"].forEach(key => {
+      ["about", "dataFlow", "skills", "experience", "projects", "education", "resume", "contact"].forEach(key => {
         if (!sections[key]) return;
         setText(`${key}-eyebrow`, sections[key].eyebrow);
         setText(`${key}-heading`, sections[key].heading);
@@ -498,21 +603,21 @@
       setText("about-description", data.about);
 
       /* ----- skills ----- */
-      $("skills-grid").innerHTML = list(data.skills).map(skill =>
-        `<div class="skill"><div class="name">${escapeHTML(skill.name)}</div><span class="tag">${escapeHTML(skill.category)}</span></div>`
+      $("skills-grid").innerHTML = list(data.skills).map((skill, i) =>
+        `<div class="skill reveal" style="--d:${(i % 6) * 50}ms"><div class="name">${escapeHTML(skill.name)}</div><span class="tag">${escapeHTML(skill.category)}</span></div>`
       ).join("");
 
       /* ----- experience ----- */
-      $("experience-list").innerHTML = list(data.experience).map(item =>
-        `<div class="exp-item"><div class="period">${escapeHTML(item.period)}</div><div>
+      $("experience-list").innerHTML = list(data.experience).map((item, i) =>
+        `<div class="exp-item reveal" style="--d:${i * 80}ms"><div class="period">${escapeHTML(item.period)}</div><div>
           <h3>${escapeHTML(item.role)}</h3><div class="org">${escapeHTML(item.company)}</div>
           <p>${list(item.description).map(line => escapeHTML(line)).join("<br><br>")}</p>
         </div></div>`
       ).join("");
 
       /* ----- projects ----- */
-      $("projects-list").innerHTML = list(data.projects).map(project =>
-        `<div class="project-card"><h3>${escapeHTML(project.title)}</h3>
+      $("projects-list").innerHTML = list(data.projects).map((project, i) =>
+        `<div class="project-card reveal" style="--d:${i * 80}ms"><h3>${escapeHTML(project.title)}</h3>
           <div class="stack">${escapeHTML(list(project.stack).join(" · "))}</div>
           <p>${escapeHTML(project.description)}</p>
           <ul>${list(project.highlights).map(point => `<li>${escapeHTML(point)}</li>`).join("")}</ul>
@@ -520,8 +625,8 @@
       ).join("");
 
       /* ----- education + certifications ----- */
-      $("education-list").innerHTML = list(data.education).map(item =>
-        `<div class="exp-item"><div class="period">${escapeHTML(item.period)}</div><div>
+      $("education-list").innerHTML = list(data.education).map((item, i) =>
+        `<div class="exp-item reveal" style="--d:${i * 80}ms"><div class="period">${escapeHTML(item.period)}</div><div>
           <h3>${escapeHTML(item.degree)}</h3><div class="org">${escapeHTML(item.institution)}</div>
         </div></div>`
       ).join("");
@@ -548,6 +653,13 @@
         <div class="contact-info-row"><span class="contact-info-label">Mobile:</span><span class="contact-info-value">${escapeHTML(data.contact.mobile)}</span></div>
       `;
 
+      /* ----- data flow (database connection diagram) ----- */
+      renderFlow(list(data.dataFlow && data.dataFlow.nodes));
+
+      /* ----- skills marquee ----- */
+      const names = list(data.skills).map(skill => `<span>${escapeHTML(skill.name)}</span>`).join("");
+      $("marquee-track").innerHTML = names + names;
+
       /* ----- footer ----- */
       setText("footer-name", data.profile.name);
       setText("year", new Date().getFullYear());
@@ -555,6 +667,104 @@
       // Run these AFTER the images above exist in the DOM
       initializeLightbox();
       initializeReveal();
+    }
+
+    const FLOW_ICONS = {
+      client: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+      api: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/>',
+      auth: '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>',
+      function: '<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
+      cloud: '<path d="M7 18a4 4 0 010-8 5.5 5.5 0 0110.6 1.5A3.3 3.3 0 0117 18H7z"/>',
+      db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'
+    };
+
+    function renderFlow(nodes) {
+      const section = $("dataflow");
+      if (!nodes.length) { section.hidden = true; return; }
+      section.hidden = false;
+      $("flow").innerHTML = nodes.map((node, i) => {
+        const type = FLOW_ICONS[node.type] ? node.type : "api";
+        const nodeHTML = `<div class="flow-node ${type === "db" ? "db" : ""} reveal" style="--d:${i * 90}ms">
+          <div class="flow-icon"><svg viewBox="0 0 24 24" aria-hidden="true">${FLOW_ICONS[type]}</svg></div>
+          <div class="flow-label">${escapeHTML(node.label)}</div>
+          <div class="flow-sub">${escapeHTML(node.sub || "")}</div>
+        </div>`;
+        if (i === nodes.length - 1) return nodeHTML;
+        const next = nodes[i + 1];
+        return nodeHTML + `<div class="flow-link ${next.type === "db" ? "to-db" : ""}" aria-hidden="true"><span class="packet" style="--d:${(i * 0.45).toFixed(2)}s"></span></div>`;
+      }).join("");
+    }
+
+    /* Animated network background: drifting nodes that link up and react to the cursor */
+    function initBackground() {
+      const canvas = $("bg-canvas");
+      const ctx = canvas.getContext("2d");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let w, h, nodes = [];
+      const mouse = { x: -999, y: -999 };
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth; h = window.innerHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        canvas.style.width = w + "px"; canvas.style.height = h + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(70, Math.round((w * h) / 20000));
+        nodes = Array.from({ length: count }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 1, green: Math.random() < 0.18
+        }));
+      }
+
+      function frame() {
+        ctx.clearRect(0, 0, w, h);
+        for (const n of nodes) {
+          if (!reduce) {
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 0 || n.x > w) n.vx *= -1;
+            if (n.y < 0 || n.y > h) n.vy *= -1;
+          }
+        }
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 140) {
+              ctx.strokeStyle = `rgba(76, 95, 213, ${(1 - d / 140) * 0.22})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+            }
+          }
+          const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+          if (dm < 170) {
+            ctx.strokeStyle = `rgba(47, 158, 119, ${(1 - dm / 170) * 0.4})`;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+          }
+          ctx.fillStyle = a.green ? "rgba(47, 158, 119, 0.6)" : "rgba(76, 95, 213, 0.5)";
+          ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
+        }
+        if (!reduce) requestAnimationFrame(frame);
+      }
+
+      resize();
+      frame();
+      window.addEventListener("resize", () => { resize(); if (reduce) frame(); });
+      window.addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+      document.addEventListener("mouseleave", () => { mouse.x = mouse.y = -999; });
+    }
+
+    /* Reading progress bar in the status bar */
+    function initProgress() {
+      const bar = $("progress");
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+      };
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
     }
 
     function initializeLightbox() {
@@ -592,7 +802,7 @@
       if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
         const observer = new IntersectionObserver(entries => {
           entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("in"); });
-        }, { threshold: 0.2 });
+        }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
         cards.forEach(element => observer.observe(element));
       } else {
         cards.forEach(element => element.classList.add("in"));
@@ -630,6 +840,8 @@
       }).join("");
     }
 
+    initBackground();
+    initProgress();
     loadPortfolio();
   </script>
 </body>
